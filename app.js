@@ -2,7 +2,7 @@
 
 // Config: set this to the hosted URL when deployed, e.g. 'https://yoursite.com/letter-112-prototype/index.html'
 // Leave blank to auto-detect from the browser's current URL (works when opened via a web server or file share)
-const BASE_URL = '';
+const BASE_URL = 'https://jhnguyen61.github.io/letter-112-prototype/';
 
 // State management
 let requests = [];
@@ -76,6 +76,18 @@ function setupEventListeners() {
   
   // Download PDF button
   document.getElementById('downloadPdfBtn').addEventListener('click', handleDownloadPdf);
+
+  // Help modal
+  const helpModal = document.getElementById('helpModal');
+  document.getElementById('helpBtn').addEventListener('click', () => {
+    helpModal.classList.remove('hidden');
+  });
+  document.getElementById('closeHelpBtn').addEventListener('click', () => {
+    helpModal.classList.add('hidden');
+  });
+  helpModal.addEventListener('click', (e) => {
+    if (e.target === helpModal) helpModal.classList.add('hidden');
+  });
 }
 
 // Handle form submission

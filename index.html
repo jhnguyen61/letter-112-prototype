@@ -27,7 +27,10 @@
       <section class="panel form-panel">
         <div class="panel-header">
           <h2>Request Form</h2>
-          <span class="status-chip">Requester Intake</span>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <span class="status-chip">Requester Intake</span>
+            <button id="helpBtn" class="help-btn" title="How to use this app">?</button>
+          </div>
         </div>
 
         <form id="requestForm" class="request-form">
@@ -166,6 +169,54 @@
         </div>
       </section>
     </main>
+  </div>
+
+  <!-- Help Modal -->
+  <div id="helpModal" class="modal-overlay hidden">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>How to Request a Letter 112</h2>
+        <button id="closeHelpBtn" class="modal-close">✕</button>
+      </div>
+      <div class="modal-body">
+
+        <div class="help-overview">
+          <strong>What is a Letter 112?</strong>
+          <p>A Letter 112 is an <strong>IBM internal document</strong> that allows IBM sellers to offer a customer a <strong>not-to-exceed (NTE) discounted price</strong> on an IBM Software product before it is publicly announced. The customer locks in a preferred price ahead of general availability.</p>
+          <p style="margin-top: 8px;">This document is for internal use only — you are not required to share it with the client. Your team may discuss the pricing freely with the customer via email, written letter, or even verbally. There is no formal external template; the Letter 112 simply serves as your internal record that the discount has been reviewed and approved.</p>
+        </div>
+
+        <h3 class="help-section-title">How to Submit a Request</h3>
+        <ol class="help-steps">
+          <li><strong>Fill in the Request Form</strong> — complete all required fields on the left panel.</li>
+          <li><strong>Submit the Request</strong> — click <em>Submit Request</em>. It appears in the Request Queue.</li>
+          <li><strong>Send for Approval</strong> — select your request from the queue, then click <em>Send for Approval</em> in the Approval Workspace. This drafts an email to your Brand Pricer and Offering Management.</li>
+          <li><strong>Approvers decide</strong> — they open the app, find your request, and click <em>Approve</em> or <em>Reject</em>. Offering Management also confirms whether new technology requiring IP Counsel review is involved.</li>
+          <li><strong>Receive the decision</strong> — once all approvals are in, click <em>Send Email</em> to receive the final decision. Download the PDF to keep on file.</li>
+        </ol>
+
+        <h3 class="help-section-title">Field Reference</h3>
+        <table class="help-table">
+          <thead>
+            <tr><th>Field</th><th>What to Enter</th></tr>
+          </thead>
+          <tbody>
+            <tr><td><strong>Requester Name &amp; Email</strong></td><td>Your name and IBM email. You will be CC'd on all approval communications.</td></tr>
+            <tr><td><strong>IBM Software Product</strong></td><td>The product for which you are requesting NTE pricing. Select "Other" if not listed.</td></tr>
+            <tr><td><strong>Brand Pricer</strong></td><td>The IBM Brand Pricer who approves the discount for this product.</td></tr>
+            <tr><td><strong>Offering Management</strong></td><td>The IBM Offering Manager who confirms product readiness and new technology status.</td></tr>
+            <tr><td><strong>Customer Name</strong></td><td>The customer who will receive the NTE pricing offer.</td></tr>
+            <tr><td><strong>Business Justification</strong></td><td>Why this customer warrants early NTE pricing — include deal context, competitive situation, strategic value, and timing.</td></tr>
+            <tr><td><strong>Notes for Approvers</strong></td><td>Optional. Any extra context for the Brand Pricer or Offering Management.</td></tr>
+          </tbody>
+        </table>
+
+        <div class="help-tip">
+          <strong>Tip:</strong> A strong Business Justification speeds up approval. Include the customer's decision timeline, competitive pressure, deal size, and why early pricing is needed.
+        </div>
+
+      </div>
+    </div>
   </div>
 
   <script src="app.js"></script>
