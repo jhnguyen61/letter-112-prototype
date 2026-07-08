@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Letter 112 Request App Prototype</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-shell">
+    <header class="hero">
+      <div>
+        <p class="eyebrow">Prototype</p>
+        <h1>Letter 112 Request App</h1>
+        <p class="subtitle">
+          A simple workflow demo for request intake, approval routing, and response generation.
+        </p>
+      </div>
+      <div class="hero-actions">
+        <button id="seedDemoBtn" class="secondary-btn">Load Demo Data</button>
+        <button id="newRequestBtn" class="primary-btn">New Request</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <section class="panel form-panel">
+        <div class="panel-header">
+          <h2>Request Form</h2>
+          <span class="status-chip">Requester Intake</span>
+        </div>
+
+        <form id="requestForm" class="request-form">
+          <div class="grid two-col">
+            <label>
+              Requester Name
+              <input type="text" id="requesterName" required />
+            </label>
+            <label>
+              Requester Email
+              <input type="email" id="requesterEmail" required />
+            </label>
+          </div>
+
+          <div class="grid two-col">
+            <label>
+              IBM Software Product
+              <select id="productName" required>
+                <option value="">Select an IBM software product</option>
+                <option>IBM Watson</option>
+                <option>IBM Cloud</option>
+                <option>IBM Db2</option>
+                <option>IBM WebSphere</option>
+                <option>IBM MQ</option>
+                <option>IBM Cognos Analytics</option>
+                <option>IBM SPSS</option>
+                <option>IBM Security QRadar</option>
+                <option>IBM Maximo</option>
+                <option>IBM Sterling</option>
+                <option>IBM Planning Analytics</option>
+                <option>IBM Turbonomic</option>
+                <option>IBM Instana</option>
+                <option>IBM App Connect</option>
+                <option>IBM API Connect</option>
+                <option>IBM DataStage</option>
+                <option>IBM InfoSphere</option>
+                <option>IBM Guardium</option>
+                <option>Other IBM Software</option>
+              </select>
+            </label>
+            <label id="otherProductWrapper" class="hidden">
+              Specify IBM Product Name
+              <input type="text" id="otherProductName" />
+            </label>
+          </div>
+
+          <div class="grid two-col">
+            <label>
+              Brand Pricer Name
+              <input type="text" id="brandPricer" required />
+            </label>
+            <label>
+              Brand Pricer Email
+              <input type="email" id="brandPricerEmail" required />
+            </label>
+          </div>
+
+          <div class="grid two-col">
+            <label>
+              Offering Management Name
+              <input type="text" id="offeringManagement" required />
+            </label>
+            <label>
+              Offering Management Email
+              <input type="email" id="offeringManagementEmail" required />
+            </label>
+          </div>
+
+          <label>
+            Customer Name
+            <input type="text" id="customerName" required />
+          </label>
+
+          <label>
+            Business Justification
+            <textarea id="businessJustification" rows="4" required></textarea>
+          </label>
+
+          <label>
+            Notes for Approvers
+            <textarea id="approverNotes" rows="3"></textarea>
+          </label>
+
+          <div class="form-actions">
+            <button type="submit" class="primary-btn">Submit Request</button>
+            <button type="button" id="clearFormBtn" class="secondary-btn">Clear</button>
+          </div>
+        </form>
+      </section>
+
+      <section class="panel queue-panel">
+        <div class="panel-header">
+          <h2>Request Queue</h2>
+          <span id="requestCount" class="status-chip muted">0 Requests</span>
+        </div>
+
+        <div id="requestList" class="request-list"></div>
+      </section>
+
+      <section class="panel detail-panel">
+        <div class="panel-header">
+          <h2>Approval Workspace</h2>
+          <span id="detailStatus" class="status-chip muted">No Request Selected</span>
+        </div>
+
+        <div id="emptyState" class="empty-state">
+          Select a request to review approvals, capture decisions, and generate the response email.
+        </div>
+
+        <div id="detailContent" class="detail-content hidden">
+          <div class="detail-block">
+            <h3 id="detailTitle"></h3>
+            <p id="detailMeta" class="detail-meta"></p>
+            <p id="detailJustification"></p>
+          </div>
+
+          <div class="detail-block">
+            <div class="section-title-row">
+              <h3>Approval Routing</h3>
+              <button id="sendForApprovalBtn" class="secondary-btn">Send for Approval</button>
+            </div>
+            <div id="approvalList" class="approval-list"></div>
+          </div>
+
+          <div class="detail-block">
+            <div class="section-title-row">
+              <h3>Approval Summary Email</h3>
+              <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+                <button id="sendEmailBtn" class="primary-btn">📧 Send Email</button>
+                <button id="downloadPdfBtn" class="secondary-btn">📄 Download PDF</button>
+                <button id="copyEmailBtn" class="secondary-btn">Copy Text</button>
+              </div>
+            </div>
+            <textarea id="emailPreview" rows="14" readonly></textarea>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
