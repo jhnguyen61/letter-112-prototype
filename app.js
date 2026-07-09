@@ -5,8 +5,13 @@
 const BASE_URL = 'https://jhnguyen61.github.io/letter-112-prototype/';
 
 // State management
-let requests = [];
+let requests = JSON.parse(localStorage.getItem('letter112_requests') || '[]');
 let selectedRequestId = null;
+
+// Persist requests to localStorage
+function saveRequests() {
+  localStorage.setItem('letter112_requests', JSON.stringify(requests));
+}
 
 // DOM Elements
 const requestForm = document.getElementById('requestForm');
@@ -88,7 +93,90 @@ function setupEventListeners() {
   helpModal.addEventListener('click', (e) => {
     if (e.target === helpModal) helpModal.classList.add('hidden');
   });
+
+  // My Requests modal
+  const myRequestsModal = document.getElementById('myRequestsModal');
+  document.getElementById('myRequestsBtn').addEventListener('click', () => {
+    renderMyRequestsTable();
+    myRequestsModal.classList.remove('hidden');
+  });
+  document.getElementById('closeMyRequestsBtn').addEventListener('click', () => {
+    myRequestsModal.classList.add('hidden');
+  });
+  myRequestsModal.addEventListener('click', (e) => {
+    if (e.target === myRequestsModal) myRequestsModal.classList.add('hidden');
+  });
+  document.getElementById('myRequestsFilter').addEventListener('input', renderMyRequestsTable);
+  document.getElementById('myRequestsClearBtn').addEventListener('click', () => {
+    if (confirm('Clear all saved request history? This cannot be undone.')) {
+      requests = [];
+      saveRequests();
+      updateRequestList();
+      renderMyRequestsTable();
+    }
+  });
 }
+
+// Render My Requests table
+function renderMyRequestsTable() {
+  const container = document.getElementById('myRequestsTable');
+  const filterEmail = document.getElementById('myRequestsFilter').value.trim().toLowerCase();
+
+  const filtered = filterEmail
+    ? requests.filter(r => r.requesterEmail.toLowerCase() === filterEmail)
+    : requests;
+
+  if (filtered.length === 0) {
+    container.innerHTML = `<p style="text-align:center; color:#a0aec0; padding: 40px 0;">${filterEmail ? 'No requests found for this email.' : 'No requests yet. Submit a request to get started.'}</p>`;
+    return;
+  }
+
+  // Sort newest first
+  const sorted = [...filtered].sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
+
+  const statusBadge = (status) => {
+    const map = {
+      approved: { bg: '#d4edda', color: '#155724', label: '✅ Approved' },
+      rejected: { bg: '#f8d7da', color: '#721c24', label: '❌ Rejected' },
+      pending:  { bg: '#fff3cd', color: '#856404', label: '⏳ Pending' }
+    };
+    const s = map[status] || map.pending;
+    return `<span style="background:${s.bg}; color:${s.color}; padding:3px 10px; border-radius:12px; font-size:0.8rem; font-weight:600;">${s.label}</span>`;
+  };
+
+  container.innerHTML = `
+    <table class="my-requests-table">
+      <thead>
+        <tr>
+          <th>Date Submitted</th>
+          <th>Customer</th>
+          <th>Product</th>
+          <th>Status</th>
+          <th></th>
+        </tr>
+      </thead>
+      <tbody>
+        ${sorted.map(r => `
+          <tr>
+            <td>${new Date(r.createdAt).toLocaleDateString('en-US', { year:'numeric', month:'short', day:'numeric' })}</td>
+            <td>${r.customerName}</td>
+            <td>${r.productName}</td>
+            <td>${statusBadge(r.status)}</td>
+            <td><button class="view-request-btn" onclick="viewRequestFromModal(${r.id})">View →</button></td>
+          </tr>
+        `).join('')}
+      </tbody>
+    </table>
+  `;
+}
+
+// Jump to a request from My Requests modal
+function viewRequestFromModal(id) {
+  document.getElementById('myRequestsModal').classList.add('hidden');
+  selectRequest(id);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+window.viewRequestFromModal = viewRequestFromModal;
 
 // Handle form submission
 function handleFormSubmit(e) {
@@ -118,6 +206,7 @@ function handleFormSubmit(e) {
   };
   
   requests.push(request);
+  saveRequests();
   updateRequestList();
   requestForm.reset();
   if (otherProductWrapper) {
@@ -348,6 +437,7 @@ function handleApprovalAction(requestId, approvalIndex, action) {
     request.status = 'pending';
   }
   
+  saveRequests();
   displayRequestDetail(request);
   updateRequestList();
   

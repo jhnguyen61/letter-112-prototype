@@ -374,6 +374,58 @@ textarea {
 
 /* Made with Bob */
 
+/* My Requests Table */
+.my-requests-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9rem;
+}
+
+.my-requests-table th {
+  background: #f7f8fa;
+  padding: 10px 14px;
+  text-align: left;
+  font-weight: 700;
+  color: #2d3748;
+  border: 1px solid #e2e8f0;
+  font-size: 0.8rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+.my-requests-table td {
+  padding: 12px 14px;
+  border: 1px solid #e2e8f0;
+  color: #2d3748;
+  vertical-align: middle;
+}
+
+.my-requests-table tr:nth-child(even) td {
+  background: #fafafa;
+}
+
+.my-requests-table tr:hover td {
+  background: #f0f4ff;
+}
+
+.view-request-btn {
+  padding: 5px 12px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  background: white;
+  color: #667eea;
+  border: 1.5px solid #667eea;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  white-space: nowrap;
+}
+
+.view-request-btn:hover {
+  background: #667eea;
+  color: white;
+}
+
 /* Help Button */
 .help-btn {
   width: 32px;
